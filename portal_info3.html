@@ -1,0 +1,4270 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Kelas Informatika 3 (INFO 3)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+      .fade-in {
+        animation: fadeIn 0.3s ease-in;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .success-animation {
+        animation: successPulse 0.6s ease-out;
+      }
+      @keyframes successPulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .loading-spinner {
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .qr-code {
+        background: linear-gradient(45deg, #000 25%, transparent 25%),
+          linear-gradient(-45deg, #000 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #000 75%),
+          linear-gradient(-45deg, transparent 75%, #000 75%);
+        background-size: 4px 4px;
+        background-position: 0 0, 0 2px, 2px -2px, -2px 0px;
+      }
+      .hmti-logo {
+        background-image: url("INFORMATIKA.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      /* Mobile Navigation */
+      .mobile-nav-overlay {
+        transition: opacity 0.3s ease-in-out;
+      }
+
+      .mobile-nav-sidebar {
+        transition: transform 0.3s ease-in-out;
+        transform: translateX(-100%);
+      }
+
+      .mobile-nav-sidebar.open {
+        transform: translateX(0);
+      }
+
+      /* Responsive Tables */
+      .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* Mobile-first responsive design */
+      @media (max-width: 640px) {
+        .mobile-hidden {
+          display: none !important;
+        }
+
+        .mobile-full {
+          width: 100% !important;
+        }
+
+        .mobile-text-sm {
+          font-size: 0.875rem !important;
+        }
+
+        .mobile-p-2 {
+          padding: 0.5rem !important;
+        }
+
+        .mobile-p-4 {
+          padding: 1rem !important;
+        }
+
+        .mobile-mb-4 {
+          margin-bottom: 1rem !important;
+        }
+
+        .mobile-space-y-2 > * + * {
+          margin-top: 0.5rem !important;
+        }
+
+        /* Touch targets */
+        .touch-target {
+          min-height: 44px;
+          min-width: 44px;
+        }
+
+        /* Mobile form adjustments */
+        .mobile-form-stack {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 1rem !important;
+        }
+
+        /* Mobile card adjustments */
+        .mobile-card-stack {
+          display: grid !important;
+          grid-template-columns: 1fr !important;
+          gap: 1rem !important;
+        }
+      }
+
+      @media (min-width: 641px) and (max-width: 1023px) {
+        .tablet-hidden {
+          display: none !important;
+        }
+
+        .tablet-grid-2 {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 1rem !important;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .desktop-grid-3 {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.5rem !important;
+        }
+
+        .desktop-grid-4 {
+          display: grid !important;
+          grid-template-columns: repeat(4, 1fr) !important;
+          gap: 1.5rem !important;
+        }
+      }
+
+      /* Responsive text scaling */
+      @media (max-width: 640px) {
+        h1 {
+          font-size: 1.5rem !important;
+        }
+        h2 {
+          font-size: 1.25rem !important;
+        }
+        h3 {
+          font-size: 1.125rem !important;
+        }
+      }
+
+      /* Modal responsive adjustments */
+      @media (max-width: 640px) {
+        .modal-content {
+          margin: 1rem !important;
+          max-width: calc(100vw - 2rem) !important;
+        }
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full bg-gradient-to-br from-blue-50 to-indigo-100 font-sans">
+    <div id="app" class="h-full">
+      <!-- Login Page -->
+      <div
+        id="loginPage"
+        class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
+      >
+        <div class="max-w-md w-full space-y-8">
+          <div class="text-center">
+            <div
+              class="mx-auto h-20 w-20 hmti-logo rounded-full mb-4 border-2 border-indigo-200"
+            ></div>
+            <h2 class="text-3xl font-bold text-gray-900 mb-2">
+              PORTAL KELAS INFO 3
+            </h2>
+            <p class="text-gray-600">INFORMATIKA 3 - ummu</p>
+          </div>
+          <form
+            id="loginForm"
+            class="mt-8 space-y-6 bg-white p-8 rounded-xl shadow-lg"
+          >
+            <div class="space-y-4">
+              <div>
+                <label
+                  for="username"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Username / NIM / NPM</label
+                >
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                  placeholder="Masukkan username Anda"
+                />
+                <div
+                  id="usernameError"
+                  class="text-red-500 text-sm mt-1 hidden"
+                ></div>
+              </div>
+              <div>
+                <label
+                  for="password"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Password</label
+                >
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                  placeholder="Masukkan password Anda"
+                />
+                <div
+                  id="passwordError"
+                  class="text-red-500 text-sm mt-1 hidden"
+                ></div>
+              </div>
+            </div>
+            <div
+              id="loginError"
+              class="text-red-500 text-sm text-center hidden"
+            ></div>
+            <button
+              type="submit"
+              id="loginBtn"
+              class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
+            >
+              <span id="loginText">Masuk</span>
+              <i
+                id="loginSpinner"
+                class="fas fa-spinner loading-spinner ml-2 hidden"
+              ></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <!-- Main Dashboard -->
+      <div id="mainDashboard" class="hidden min-h-full">
+        <!-- Navigation Bar -->
+        <nav class="bg-white shadow-sm border-b">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+              <div class="flex items-center">
+                <!-- Mobile menu button -->
+                <button
+                  id="mobileMenuBtn"
+                  onclick="toggleMobileMenu()"
+                  class="lg:hidden mr-3 p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 touch-target"
+                >
+                  <i class="fas fa-bars text-xl"></i>
+                </button>
+                <div class="h-8 w-8 hmti-logo rounded mr-3"></div>
+                <span
+                  id="dashboardTitle"
+                  class="text-lg sm:text-xl font-semibold text-gray-900 truncate"
+                ></span>
+              </div>
+              <div class="flex items-center space-x-2 sm:space-x-4">
+                <div class="relative">
+                  <button
+                    id="notificationBtn"
+                    class="text-gray-500 hover:text-gray-700 relative p-2 touch-target"
+                  >
+                    <i class="fas fa-bell text-lg sm:text-xl"></i>
+                    <span
+                      id="notificationBadge"
+                      class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                      >3</span
+                    >
+                  </button>
+                </div>
+                <span class="text-gray-700 hidden sm:inline"
+                  >Halo, <span id="userName"></span
+                ></span>
+                <button
+                  onclick="logout()"
+                  class="text-gray-500 hover:text-gray-700 p-2 touch-target"
+                >
+                  <i class="fas fa-sign-out-alt text-lg sm:text-xl"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </nav>
+        <!-- Mobile Navigation Overlay -->
+        <div
+          id="mobileNavOverlay"
+          class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden mobile-nav-overlay"
+        >
+          <div
+            id="mobileNavSidebar"
+            class="fixed inset-y-0 left-0 w-64 bg-white shadow-xl z-50 mobile-nav-sidebar"
+          >
+            <div class="flex items-center justify-between p-4 border-b">
+              <div class="flex items-center">
+                <div class="h-8 w-8 hmti-logo rounded mr-3"></div>
+                <span class="text-lg font-semibold text-gray-900">INFO 3</span>
+              </div>
+              <button
+                onclick="closeMobileMenu()"
+                class="p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 touch-target"
+              >
+                <i class="fas fa-times text-xl"></i>
+              </button>
+            </div>
+            <nav class="mt-4">
+              <div id="mobileNavigationMenu" class="px-4 space-y-2">
+                <!-- Mobile navigation items will be populated here -->
+              </div>
+            </nav>
+          </div>
+        </div>
+        <div class="flex h-full">
+          <!-- Desktop Sidebar -->
+          <div class="hidden lg:block w-64 bg-white shadow-sm">
+            <nav class="mt-8">
+              <div id="navigationMenu" class="px-4 space-y-2">
+                <!-- Navigation items will be populated based on user role -->
+              </div>
+            </nav>
+          </div>
+          <!-- Main Content -->
+          <div class="flex-1 p-4 sm:p-6 lg:p-8">
+            <!-- Home Dashboard -->
+            <div id="homePage" class="dashboard-page">
+              <h1
+                id="homeTitle"
+                class="text-2xl font-bold text-gray-900 mb-6"
+              ></h1>
+              <!-- Stats Cards -->
+              <div
+                id="statsCards"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8"
+              >
+                <!-- Stats will be populated based on user role -->
+              </div>
+              <!-- Content Grid -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Recent Activities -->
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border">
+                  <h3
+                    class="text-base sm:text-lg font-semibold text-gray-900 mb-4"
+                  >
+                    Aktivitas Terbaru
+                  </h3>
+                  <div id="recentActivities" class="space-y-2 sm:space-y-3">
+                    <!-- Activities will be populated based on user role -->
+                  </div>
+                </div>
+                <!-- Quick Actions -->
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border">
+                  <h3
+                    class="text-base sm:text-lg font-semibold text-gray-900 mb-4"
+                  >
+                    Aksi Cepat
+                  </h3>
+                  <div
+                    id="quickActions"
+                    class="grid grid-cols-2 gap-2 sm:gap-3"
+                  >
+                    <!-- Quick actions will be populated based on user role -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Attendance Page -->
+            <div id="attendancePage" class="dashboard-page hidden">
+              <h1
+                class="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6"
+              >
+                Kehadiran
+              </h1>
+              <!-- Attendance Stats -->
+              <div
+                class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-4 sm:mb-6"
+              >
+                <div class="bg-white p-6 rounded-xl shadow-sm border">
+                  <div class="flex items-center">
+                    <div
+                      class="h-12 w-12 bg-green-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-check text-green-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                      <p class="text-sm text-gray-600">Hadir</p>
+                      <p
+                        class="text-2xl font-bold text-green-600"
+                        id="attendCount"
+                      >
+                        28
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border">
+                  <div class="flex items-center">
+                    <div
+                      class="h-12 w-12 bg-yellow-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i
+                        class="fas fa-user-injured text-yellow-600 text-xl"
+                      ></i>
+                    </div>
+                    <div class="ml-4">
+                      <p class="text-sm text-gray-600">Sakit</p>
+                      <p
+                        class="text-2xl font-bold text-yellow-600"
+                        id="sickCount"
+                      >
+                        3
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border">
+                  <div class="flex items-center">
+                    <div
+                      class="h-12 w-12 bg-blue-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-hand-paper text-blue-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                      <p class="text-sm text-gray-600">Izin</p>
+                      <p
+                        class="text-2xl font-bold text-blue-600"
+                        id="permitCount"
+                      >
+                        2
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border">
+                  <div class="flex items-center">
+                    <div
+                      class="h-12 w-12 bg-red-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-times text-red-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                      <p class="text-sm text-gray-600">Alpha</p>
+                      <p
+                        class="text-2xl font-bold text-red-600"
+                        id="alphaCount"
+                      >
+                        1
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Attendance Options -->
+              <div
+                class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6"
+              >
+                <!-- QR Code Scanner -->
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border">
+                  <h3
+                    class="text-base sm:text-lg font-semibold text-gray-900 mb-4"
+                  >
+                    Scan QR Code Kehadiran
+                  </h3>
+                  <!-- QR Scanner Interface -->
+                  <div class="text-center">
+                    <div
+                      id="qrScannerArea"
+                      class="mx-auto mb-4 p-4 sm:p-8 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50"
+                    >
+                      <div
+                        class="w-32 h-32 sm:w-48 sm:h-48 mx-auto bg-white border-2 border-gray-200 rounded-lg flex items-center justify-center qr-code"
+                      >
+                        <div class="text-center">
+                          <i
+                            class="fas fa-qrcode text-2xl sm:text-4xl text-gray-400 mb-2"
+                          ></i>
+                          <p class="text-xs sm:text-sm text-gray-500">
+                            Arahkan kamera ke QR Code
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      id="scanQRBtn"
+                      onclick="startQRScan()"
+                      class="w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                    >
+                      <i class="fas fa-camera mr-2"></i> Mulai Scan QR Code
+                    </button>
+                    <div id="scanResult" class="hidden mt-4">
+                      <div
+                        class="p-4 bg-green-50 border border-green-200 rounded-lg"
+                      >
+                        <div class="flex items-center">
+                          <i
+                            class="fas fa-check-circle text-green-600 mr-3"
+                          ></i>
+                          <div>
+                            <p class="font-medium text-green-900">
+                              Kehadiran Berhasil!
+                            </p>
+                            <p
+                              class="text-sm text-green-700"
+                              id="scanResultText"
+                            ></p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div id="scanError" class="hidden mt-4">
+                      <div
+                        class="p-4 bg-red-50 border border-red-200 rounded-lg"
+                      >
+                        <div class="flex items-center">
+                          <i
+                            class="fas fa-exclamation-circle text-red-600 mr-3"
+                          ></i>
+                          <div>
+                            <p class="font-medium text-red-900">
+                              QR Code Tidak Valid
+                            </p>
+                            <p class="text-sm text-red-700">
+                              Pastikan QR Code dari dosen yang benar
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Manual Attendance Entry -->
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border">
+                  <h3
+                    class="text-base sm:text-lg font-semibold text-gray-900 mb-4"
+                  >
+                    Input Manual Kehadiran
+                  </h3>
+                  <form id="manualAttendanceForm" class="space-y-4">
+                    <div>
+                      <label
+                        for="attendanceType"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Jenis Kehadiran</label
+                      >
+                      <select
+                        id="attendanceType"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      >
+                        <option value="">Pilih Jenis</option>
+                        <option value="sakit">🏥 Sakit</option>
+                        <option value="izin">📝 Izin</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        for="attendanceCourse"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Mata Kuliah</label
+                      >
+                      <select
+                        id="attendanceCourse"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      >
+                        <option value="">Pilih Mata Kuliah</option>
+                        <option value="Pemrograman Web">Pemrograman Web</option>
+                        <option value="Basis Data">Basis Data</option>
+                        <option value="Algoritma">Algoritma</option>
+                        <option value="Jaringan Komputer">
+                          Jaringan Komputer
+                        </option>
+                        <option value="Sistem Operasi">Sistem Operasi</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        for="attendanceDate"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Tanggal</label
+                      >
+                      <input
+                        type="date"
+                        id="attendanceDate"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        for="attendanceReason"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Keterangan</label
+                      >
+                      <textarea
+                        id="attendanceReason"
+                        rows="3"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                        placeholder="Jelaskan alasan sakit/izin..."
+                      ></textarea>
+                    </div>
+                    <button
+                      type="submit"
+                      class="w-full px-6 py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors"
+                    >
+                      <i class="fas fa-plus mr-2"></i> Submit Kehadiran Manual
+                    </button>
+                  </form>
+                  <div id="manualAttendanceResult" class="hidden mt-4">
+                    <div
+                      class="p-4 bg-blue-50 border border-blue-200 rounded-lg"
+                    >
+                      <div class="flex items-center">
+                        <i class="fas fa-info-circle text-blue-600 mr-3"></i>
+                        <div>
+                          <p class="font-medium text-blue-900">
+                            Kehadiran Manual Berhasil!
+                          </p>
+                          <p
+                            class="text-sm text-blue-700"
+                            id="manualResultText"
+                          ></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Today's Status -->
+              <div class="bg-white p-6 rounded-xl shadow-sm border mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                  Status Kehadiran Hari Ini
+                </h3>
+                <div id="todayAttendanceStatus" class="space-y-2">
+                  <!-- Will be populated with today's attendance -->
+                </div>
+              </div>
+              <!-- Attendance History -->
+              <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                <div class="p-4 sm:p-6 border-b border-gray-200">
+                  <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                    Riwayat Kehadiran
+                  </h3>
+                </div>
+                <div class="table-container">
+                  <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Tanggal
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Mata Kuliah
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Waktu
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Status
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Keterangan
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      class="bg-white divide-y divide-gray-200"
+                      id="attendanceHistory"
+                    >
+                      <tr>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          23 Des 2024
+                        </td>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          Pemrograman Web
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          08:00-10:00
+                        </td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800"
+                          >
+                            <i class="fas fa-check mr-1"></i> Hadir
+                          </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          QR Code scan berhasil
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          22 Des 2024
+                        </td>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          Basis Data
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          10:30-12:30
+                        </td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800"
+                          >
+                            <i class="fas fa-user-injured mr-1"></i> Sakit
+                          </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          Demam tinggi, ada surat dokter
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          21 Des 2024
+                        </td>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          Algoritma
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          13:30-15:30
+                        </td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800"
+                          >
+                            <i class="fas fa-hand-paper mr-1"></i> Izin
+                          </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          Keperluan keluarga mendadak
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <!-- Courses Page -->
+            <div id="coursesPage" class="dashboard-page hidden">
+              <div
+                class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 sm:mb-6 gap-4"
+              >
+                <h1 class="text-xl sm:text-2xl font-bold text-gray-900">
+                  Mata Kuliah
+                </h1>
+                <div id="adminCourseActions" class="hidden">
+                  <button
+                    onclick="showAddCourseModal()"
+                    class="w-full sm:w-auto px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors touch-target"
+                  >
+                    <i class="fas fa-plus mr-2"></i>
+                    <span class="hidden sm:inline">Tambah Mata Kuliah</span>
+                    <span class="sm:hidden">Tambah</span>
+                  </button>
+                </div>
+              </div>
+              <div
+                id="coursesList"
+                class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6"
+              >
+                <!-- Courses will be populated here -->
+              </div>
+            </div>
+            <!-- User Management Page (Admin Only) -->
+            <div id="usermanagementPage" class="dashboard-page hidden">
+              <div
+                class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-4"
+              >
+                <h1 class="text-2xl font-bold text-gray-900">
+                  Kelola Pengguna Portal
+                </h1>
+                <button
+                  onclick="showAddUserModal()"
+                  class="w-full sm:w-auto px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                >
+                  <i class="fas fa-user-plus mr-2"></i> Tambah Pengguna Baru
+                </button>
+              </div>
+              <!-- Pending Registrations -->
+              <div
+                class="bg-white rounded-xl shadow-sm border overflow-hidden mb-6"
+              >
+                <div class="p-6 border-b border-gray-200">
+                  <h3 class="text-lg font-semibold text-gray-900">
+                    Pendaftaran Menunggu Persetujuan
+                  </h3>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Nama
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          NIM/NIDN
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Email
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Role
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Tanggal Daftar
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Aksi
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      class="bg-white divide-y divide-gray-200"
+                      id="pendingUsersList"
+                    >
+                      <tr>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          Budi Santoso
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          2021001250
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          budi.santoso@student.ac.id
+                        </td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800"
+                            >Mahasiswa</span
+                          >
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          23 Des 2024
+                        </td>
+                        <td class="px-6 py-4 text-sm space-x-2">
+                          <button
+                            onclick="approveUser('pending1')"
+                            class="px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700"
+                          >
+                            <i class="fas fa-check mr-1"></i>Setujui
+                          </button>
+                          <button
+                            onclick="rejectUser('pending1')"
+                            class="px-3 py-1 bg-red-600 text-white text-xs rounded hover:bg-red-700"
+                          >
+                            <i class="fas fa-times mr-1"></i>Tolak
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          Sari Dewi
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          2021001251
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          sari.dewi@student.ac.id
+                        </td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800"
+                            >Mahasiswa</span
+                          >
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          22 Des 2024
+                        </td>
+                        <td class="px-6 py-4 text-sm space-x-2">
+                          <button
+                            onclick="approveUser('pending2')"
+                            class="px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700"
+                          >
+                            <i class="fas fa-check mr-1"></i>Setujui
+                          </button>
+                          <button
+                            onclick="rejectUser('pending2')"
+                            class="px-3 py-1 bg-red-600 text-white text-xs rounded hover:bg-red-700"
+                          >
+                            <i class="fas fa-times mr-1"></i>Tolak
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- Approved Users -->
+              <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                  <h3 class="text-lg font-semibold text-gray-900">
+                    Pengguna Terdaftar
+                  </h3>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Nama
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Username
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          NIM/NIDN
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Role
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Password
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Aksi
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      class="bg-white divide-y divide-gray-200"
+                      id="approvedUsersList"
+                    >
+                      <!-- Users will be populated here -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <!-- Assignments Page -->
+            <div id="assignmentsPage" class="dashboard-page hidden">
+              <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-gray-900">Tugas</h1>
+                <div id="teacherAssignmentActions" class="hidden">
+                  <button
+                    onclick="showCreateAssignmentModal()"
+                    class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                  >
+                    <i class="fas fa-plus mr-2"></i> Buat Tugas Baru
+                  </button>
+                </div>
+              </div>
+              <!-- Assignment Stats -->
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border">
+                  <div class="flex items-center">
+                    <div
+                      class="h-12 w-12 bg-blue-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-tasks text-blue-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                      <p class="text-sm text-gray-600">Total Tugas</p>
+                      <p class="text-2xl font-bold text-blue-600">12</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border">
+                  <div class="flex items-center">
+                    <div
+                      class="h-12 w-12 bg-yellow-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                      <p class="text-sm text-gray-600">Belum Selesai</p>
+                      <p class="text-2xl font-bold text-yellow-600">3</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border">
+                  <div class="flex items-center">
+                    <div
+                      class="h-12 w-12 bg-green-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-check text-green-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                      <p class="text-sm text-gray-600">Selesai</p>
+                      <p class="text-2xl font-bold text-green-600">8</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border">
+                  <div class="flex items-center">
+                    <div
+                      class="h-12 w-12 bg-red-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-exclamation text-red-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                      <p class="text-sm text-gray-600">Terlambat</p>
+                      <p class="text-2xl font-bold text-red-600">1</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Active Assignments -->
+              <div
+                class="bg-white rounded-xl shadow-sm border overflow-hidden mb-6"
+              >
+                <div class="p-6 border-b border-gray-200">
+                  <h3 class="text-lg font-semibold text-gray-900">
+                    Tugas Aktif
+                  </h3>
+                </div>
+                <div class="p-6">
+                  <div class="space-y-4">
+                    <!-- Assignment 1 -->
+                    <div class="border border-red-200 bg-red-50 p-4 rounded-lg">
+                      <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                          <h4 class="font-semibold text-red-900 mb-2">
+                            Project Website E-Commerce
+                          </h4>
+                          <p class="text-sm text-red-700 mb-2">
+                            Mata Kuliah: Pemrograman Web
+                          </p>
+                          <p class="text-sm text-red-700 mb-3">
+                            Buat website e-commerce lengkap dengan fitur
+                            keranjang belanja, pembayaran, dan admin panel.
+                          </p>
+                          <div class="flex items-center space-x-4 text-sm">
+                            <span class="text-red-600"
+                              ><i class="fas fa-calendar mr-1"></i>Deadline: 25
+                              Des 2024</span
+                            >
+                            <span class="text-red-600"
+                              ><i class="fas fa-clock mr-1"></i>2 hari
+                              lagi</span
+                            >
+                          </div>
+                        </div>
+                        <div class="ml-4">
+                          <span
+                            class="px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800"
+                            >Urgent</span
+                          >
+                        </div>
+                      </div>
+                      <div class="mt-4 flex space-x-2">
+                        <button
+                          onclick="viewAssignmentDetail('web-ecommerce')"
+                          class="px-4 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors"
+                        >
+                          <i class="fas fa-eye mr-1"></i> Lihat Detail
+                        </button>
+                        <button
+                          onclick="submitAssignment('web-ecommerce')"
+                          class="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors"
+                        >
+                          <i class="fas fa-upload mr-1"></i> Submit Tugas
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Assignment 2 -->
+                    <div
+                      class="border border-yellow-200 bg-yellow-50 p-4 rounded-lg"
+                    >
+                      <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                          <h4 class="font-semibold text-yellow-900 mb-2">
+                            Desain Database Perpustakaan
+                          </h4>
+                          <p class="text-sm text-yellow-700 mb-2">
+                            Mata Kuliah: Basis Data
+                          </p>
+                          <p class="text-sm text-yellow-700 mb-3">
+                            Buat ERD dan implementasi database untuk sistem
+                            perpustakaan digital.
+                          </p>
+                          <div class="flex items-center space-x-4 text-sm">
+                            <span class="text-yellow-600"
+                              ><i class="fas fa-calendar mr-1"></i>Deadline: 28
+                              Des 2024</span
+                            >
+                            <span class="text-yellow-600"
+                              ><i class="fas fa-clock mr-1"></i>5 hari
+                              lagi</span
+                            >
+                          </div>
+                        </div>
+                        <div class="ml-4">
+                          <span
+                            class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800"
+                            >Medium</span
+                          >
+                        </div>
+                      </div>
+                      <div class="mt-4 flex space-x-2">
+                        <button
+                          onclick="viewAssignmentDetail('db-library')"
+                          class="px-4 py-2 bg-yellow-600 text-white text-sm rounded-lg hover:bg-yellow-700 transition-colors"
+                        >
+                          <i class="fas fa-eye mr-1"></i> Lihat Detail
+                        </button>
+                        <button
+                          onclick="submitAssignment('db-library')"
+                          class="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors"
+                        >
+                          <i class="fas fa-upload mr-1"></i> Submit Tugas
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Assignment 3 -->
+                    <div
+                      class="border border-blue-200 bg-blue-50 p-4 rounded-lg"
+                    >
+                      <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                          <h4 class="font-semibold text-blue-900 mb-2">
+                            Implementasi Sorting Algorithm
+                          </h4>
+                          <p class="text-sm text-blue-700 mb-2">
+                            Mata Kuliah: Algoritma
+                          </p>
+                          <p class="text-sm text-blue-700 mb-3">
+                            Implementasikan dan bandingkan performa Quick Sort,
+                            Merge Sort, dan Heap Sort.
+                          </p>
+                          <div class="flex items-center space-x-4 text-sm">
+                            <span class="text-blue-600"
+                              ><i class="fas fa-calendar mr-1"></i>Deadline: 2
+                              Jan 2025</span
+                            >
+                            <span class="text-blue-600"
+                              ><i class="fas fa-clock mr-1"></i>10 hari
+                              lagi</span
+                            >
+                          </div>
+                        </div>
+                        <div class="ml-4">
+                          <span
+                            class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800"
+                            >Normal</span
+                          >
+                        </div>
+                      </div>
+                      <div class="mt-4 flex space-x-2">
+                        <button
+                          onclick="viewAssignmentDetail('algo-sorting')"
+                          class="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+                        >
+                          <i class="fas fa-eye mr-1"></i> Lihat Detail
+                        </button>
+                        <button
+                          onclick="submitAssignment('algo-sorting')"
+                          class="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors"
+                        >
+                          <i class="fas fa-upload mr-1"></i> Submit Tugas
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Assignment History -->
+              <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                  <h3 class="text-lg font-semibold text-gray-900">
+                    Riwayat Tugas
+                  </h3>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Tugas
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Mata Kuliah
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Deadline
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Status
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Nilai
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                      <tr>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          CRUD Application
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          Pemrograman Web
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          15 Des 2024
+                        </td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800"
+                            >Selesai</span
+                          >
+                        </td>
+                        <td
+                          class="px-6 py-4 text-sm font-semibold text-green-600"
+                        >
+                          85
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          Normalisasi Database
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          Basis Data
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          10 Des 2024
+                        </td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800"
+                            >Selesai</span
+                          >
+                        </td>
+                        <td
+                          class="px-6 py-4 text-sm font-semibold text-green-600"
+                        >
+                          90
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          Binary Search Tree
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          Algoritma
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          5 Des 2024
+                        </td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800"
+                            >Terlambat</span
+                          >
+                        </td>
+                        <td
+                          class="px-6 py-4 text-sm font-semibold text-red-600"
+                        >
+                          70
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <!-- QR Code Page -->
+            <div id="qrcodePage" class="dashboard-page hidden">
+              <h1 class="text-2xl font-bold text-gray-900 mb-6">
+                Generator QR Code Kehadiran
+              </h1>
+              <!-- QR Code Generator -->
+              <div class="bg-white p-6 rounded-xl shadow-sm border mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                  Buat QR Code Baru
+                </h3>
+                <form id="qrGeneratorForm" class="space-y-4">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        for="qrCourse"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Mata Kuliah</label
+                      >
+                      <select
+                        id="qrCourse"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      >
+                        <option value="">Pilih Mata Kuliah</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        for="qrDate"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Tanggal</label
+                      >
+                      <input
+                        type="date"
+                        id="qrDate"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        for="qrTime"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Waktu</label
+                      >
+                      <input
+                        type="time"
+                        id="qrTime"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        for="qrDuration"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Durasi Aktif (menit)</label
+                      >
+                      <input
+                        type="number"
+                        id="qrDuration"
+                        value="120"
+                        min="30"
+                        max="300"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                  >
+                    <i class="fas fa-qrcode mr-2"></i> Generate QR Code
+                  </button>
+                </form>
+              </div>
+              <!-- Generated QR Code -->
+              <div
+                id="generatedQRSection"
+                class="bg-white p-6 rounded-xl shadow-sm border hidden"
+              >
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                  QR Code Kehadiran
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div class="text-center">
+                    <div
+                      id="qrCodeDisplay"
+                      class="w-64 h-64 mx-auto bg-white border-2 border-gray-200 rounded-lg flex items-center justify-center qr-code mb-4"
+                    >
+                      <div class="text-center">
+                        <i
+                          class="fas fa-qrcode text-6xl text-gray-800 mb-2"
+                        ></i>
+                        <p class="text-sm text-gray-600">QR Code Kehadiran</p>
+                      </div>
+                    </div>
+                    <div class="space-y-2">
+                      <button
+                        onclick="downloadQRCode()"
+                        class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors mr-2"
+                      >
+                        <i class="fas fa-download mr-1"></i> Download
+                      </button>
+                      <button
+                        onclick="printQRCode()"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                      >
+                        <i class="fas fa-print mr-1"></i> Print
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 mb-3">
+                      Detail QR Code
+                    </h4>
+                    <div id="qrDetails" class="space-y-2 text-sm">
+                      <!-- QR details will be populated here -->
+                    </div>
+                    <div
+                      class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg"
+                    >
+                      <div class="flex items-start">
+                        <i
+                          class="fas fa-exclamation-triangle text-yellow-600 mr-2 mt-1"
+                        ></i>
+                        <div>
+                          <p class="font-medium text-yellow-900">Penting!</p>
+                          <p class="text-sm text-yellow-700">
+                            QR Code ini akan aktif sesuai durasi yang
+                            ditentukan. Pastikan mahasiswa scan dalam waktu yang
+                            tepat.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Active QR Codes -->
+              <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                  <h3 class="text-lg font-semibold text-gray-900">
+                    QR Code Aktif
+                  </h3>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Mata Kuliah
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Tanggal
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Waktu
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Status
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Scan Count
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Aksi
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      class="bg-white divide-y divide-gray-200"
+                      id="activeQRList"
+                    >
+                      <tr>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          Pemrograman Web
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          23 Des 2024
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          08:00-10:00
+                        </td>
+                        <td class="px-6 py-4">
+                          <span
+                            class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800"
+                            >Aktif</span
+                          >
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">28/33</td>
+                        <td class="px-6 py-4 text-sm space-x-2">
+                          <button
+                            onclick="deactivateQR('qr1')"
+                            class="text-red-600 hover:text-red-800"
+                          >
+                            <i class="fas fa-stop"></i>
+                          </button>
+                          <button
+                            onclick="viewQRStats('qr1')"
+                            class="text-blue-600 hover:text-blue-800"
+                          >
+                            <i class="fas fa-chart-bar"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <!-- Information Management Page -->
+            <div id="informationPage" class="dashboard-page hidden">
+              <!-- Student Information View -->
+              <div id="studentInformationView" class="hidden">
+                <h1
+                  class="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6"
+                >
+                  Informasi Kelas INFO 3
+                </h1>
+                <!-- Information Filter -->
+                <div
+                  class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border mb-4 sm:mb-6"
+                >
+                  <div
+                    class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                  >
+                    <h3
+                      class="text-base sm:text-lg font-semibold text-gray-900"
+                    >
+                      Filter Informasi
+                    </h3>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-4">
+                      <select
+                        id="studentInfoFilter"
+                        class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
+                      >
+                        <option value="all">Semua Kategori</option>
+                        <option value="akademik">Akademik</option>
+                        <option value="pengumuman">Pengumuman</option>
+                        <option value="jadwal">Jadwal</option>
+                        <option value="tugas">Tugas</option>
+                        <option value="ujian">Ujian</option>
+                        <option value="lainnya">Lainnya</option>
+                      </select>
+                      <select
+                        id="studentPriorityFilter"
+                        class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
+                      >
+                        <option value="all">Semua Prioritas</option>
+                        <option value="urgent">Urgent</option>
+                        <option value="penting">Penting</option>
+                        <option value="normal">Normal</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <!-- Information List for Students -->
+                <div
+                  class="bg-white rounded-xl shadow-sm border overflow-hidden"
+                >
+                  <div class="p-4 sm:p-6 border-b border-gray-200">
+                    <h3
+                      class="text-base sm:text-lg font-semibold text-gray-900"
+                    >
+                      Informasi Terbaru
+                    </h3>
+                  </div>
+                  <div class="p-4 sm:p-6">
+                    <div id="studentInformationList" class="space-y-4">
+                      <!-- Sample Information for Students -->
+                      <div
+                        class="border border-red-200 bg-red-50 p-4 rounded-lg"
+                      >
+                        <div class="flex justify-between items-start">
+                          <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800"
+                                >Urgent</span
+                              >
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800"
+                                >Ujian</span
+                              >
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800"
+                              >
+                                <i class="fas fa-user-tie mr-1"></i>Ketua Kelas
+                              </span>
+                            </div>
+                            <h4 class="font-semibold text-red-900 mb-2">
+                              Ujian Tengah Semester - Perubahan Jadwal
+                            </h4>
+                            <p class="text-sm text-red-700 mb-2">
+                              Ujian Tengah Semester mata kuliah Pemrograman Web
+                              dipindah dari tanggal 25 Desember menjadi 27
+                              Desember 2024. Mohon persiapkan diri dengan baik.
+                            </p>
+                            <div
+                              class="flex flex-wrap items-center gap-4 text-xs text-red-600"
+                            >
+                              <span
+                                ><i class="fas fa-calendar mr-1"></i>Dibuat: 23
+                                Des 2024</span
+                              >
+                              <span
+                                ><i class="fas fa-clock mr-1"></i>Berlaku
+                                hingga: 27 Des 2024</span
+                              >
+                              <span
+                                ><i class="fas fa-user mr-1"></i>Muhammad Fajar
+                                Sidiq</span
+                              >
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="border border-yellow-200 bg-yellow-50 p-4 rounded-lg"
+                      >
+                        <div class="flex justify-between items-start">
+                          <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800"
+                                >Penting</span
+                              >
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800"
+                                >Akademik</span
+                              >
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800"
+                              >
+                                <i class="fas fa-chalkboard-teacher mr-1"></i
+                                >Dosen
+                              </span>
+                            </div>
+                            <h4 class="font-semibold text-yellow-900 mb-2">
+                              Materi Tambahan Basis Data
+                            </h4>
+                            <p class="text-sm text-yellow-700 mb-2">
+                              Materi tambahan tentang normalisasi database telah
+                              diupload ke portal. Silakan dipelajari untuk
+                              persiapan UTS minggu depan.
+                            </p>
+                            <div
+                              class="flex flex-wrap items-center gap-4 text-xs text-yellow-600"
+                            >
+                              <span
+                                ><i class="fas fa-calendar mr-1"></i>Dibuat: 22
+                                Des 2024</span
+                              >
+                              <span
+                                ><i class="fas fa-clock mr-1"></i>Berlaku
+                                hingga: 30 Des 2024</span
+                              >
+                              <span
+                                ><i class="fas fa-user mr-1"></i>Dr. Rina Sari,
+                                M.Kom</span
+                              >
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="border border-blue-200 bg-blue-50 p-4 rounded-lg"
+                      >
+                        <div class="flex justify-between items-start">
+                          <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800"
+                                >Normal</span
+                              >
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800"
+                                >Pengumuman</span
+                              >
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800"
+                              >
+                                <i class="fas fa-user-tie mr-1"></i>Ketua Kelas
+                              </span>
+                            </div>
+                            <h4 class="font-semibold text-blue-900 mb-2">
+                              Rapat Kelas INFO 3
+                            </h4>
+                            <p class="text-sm text-blue-700 mb-2">
+                              Rapat kelas akan diadakan pada hari Senin, 30
+                              Desember 2024 pukul 13:00 di ruang 201. Agenda:
+                              evaluasi semester dan persiapan semester baru.
+                            </p>
+                            <div
+                              class="flex flex-wrap items-center gap-4 text-xs text-blue-600"
+                            >
+                              <span
+                                ><i class="fas fa-calendar mr-1"></i>Dibuat: 21
+                                Des 2024</span
+                              >
+                              <span
+                                ><i class="fas fa-clock mr-1"></i>Berlaku
+                                hingga: 30 Des 2024</span
+                              >
+                              <span
+                                ><i class="fas fa-user mr-1"></i>Muhammad Fajar
+                                Sidiq</span
+                              >
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Admin/Teacher Information Management -->
+              <div id="adminInformationView" class="hidden">
+                <h1
+                  class="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6"
+                >
+                  Kelola Informasi
+                </h1>
+                <!-- Add Information Form -->
+                <div
+                  class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border mb-4 sm:mb-6"
+                >
+                  <h3
+                    class="text-base sm:text-lg font-semibold text-gray-900 mb-4"
+                  >
+                    Tambah Informasi Baru
+                  </h3>
+                  <form id="informationForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          for="infoTitle"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >Judul Informasi</label
+                        >
+                        <input
+                          type="text"
+                          id="infoTitle"
+                          required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="Masukkan judul informasi"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          for="infoCategory"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >Kategori</label
+                        >
+                        <select
+                          id="infoCategory"
+                          required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                        >
+                          <option value="">Pilih Kategori</option>
+                          <option value="akademik">Akademik</option>
+                          <option value="pengumuman">Pengumuman</option>
+                          <option value="jadwal">Jadwal</option>
+                          <option value="tugas">Tugas</option>
+                          <option value="ujian">Ujian</option>
+                          <option value="lainnya">Lainnya</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label
+                          for="infoPriority"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >Prioritas</label
+                        >
+                        <select
+                          id="infoPriority"
+                          required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                        >
+                          <option value="normal">Normal</option>
+                          <option value="penting">Penting</option>
+                          <option value="urgent">Urgent</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label
+                          for="infoExpiry"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >Berlaku Hingga</label
+                        >
+                        <input
+                          type="date"
+                          id="infoExpiry"
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label
+                        for="infoContent"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Isi Informasi</label
+                      >
+                      <textarea
+                        id="infoContent"
+                        rows="4"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                        placeholder="Tulis informasi lengkap di sini..."
+                      ></textarea>
+                    </div>
+                    <button
+                      type="submit"
+                      class="w-full sm:w-auto px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                    >
+                      <i class="fas fa-plus mr-2"></i> Tambah Informasi
+                    </button>
+                  </form>
+                </div>
+                <!-- Information List -->
+                <div
+                  class="bg-white rounded-xl shadow-sm border overflow-hidden"
+                >
+                  <div class="p-4 sm:p-6 border-b border-gray-200">
+                    <h3
+                      class="text-base sm:text-lg font-semibold text-gray-900"
+                    >
+                      Daftar Informasi
+                    </h3>
+                  </div>
+                  <div class="p-4 sm:p-6">
+                    <div id="informationList" class="space-y-4">
+                      <!-- Sample Information -->
+                      <div
+                        class="border border-red-200 bg-red-50 p-4 rounded-lg"
+                      >
+                        <div class="flex justify-between items-start">
+                          <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800"
+                                >Urgent</span
+                              >
+                              <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800"
+                                >Ujian</span
+                              >
+                            </div>
+                            <h4 class="font-semibold text-red-900 mb-2">
+                              Ujian Tengah Semester - Perubahan Jadwal
+                            </h4>
+                            <p class="text-sm text-red-700 mb-2">
+                              Ujian Tengah Semester mata kuliah Pemrograman Web
+                              dipindah dari tanggal 25 Desember menjadi 27
+                              Desember 2024. Mohon persiapkan diri dengan baik.
+                            </p>
+                            <div
+                              class="flex flex-wrap items-center gap-4 text-xs text-red-600"
+                            >
+                              <span
+                                ><i class="fas fa-calendar mr-1"></i>Dibuat: 23
+                                Des 2024</span
+                              >
+                              <span
+                                ><i class="fas fa-clock mr-1"></i>Berlaku
+                                hingga: 27 Des 2024</span
+                              >
+                            </div>
+                          </div>
+                          <div class="ml-4 flex space-x-2">
+                            <button
+                              onclick="editInformation('info1')"
+                              class="text-blue-600 hover:text-blue-800 p-1 touch-target"
+                            >
+                              <i class="fas fa-edit"></i>
+                            </button>
+                            <button
+                              onclick="deleteInformation('info1')"
+                              class="text-red-600 hover:text-red-800 p-1 touch-target"
+                            >
+                              <i class="fas fa-trash"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Edit Attendance Page (Teacher Only) -->
+            <div id="editattendancePage" class="dashboard-page hidden">
+              <h1 class="text-2xl font-bold text-gray-900 mb-6">
+                Edit Kehadiran Mahasiswa
+              </h1>
+              <!-- Filter Section -->
+              <div class="bg-white p-6 rounded-xl shadow-sm border mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                  Filter Data
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label
+                      for="filterCourse"
+                      class="block text-sm font-medium text-gray-700 mb-2"
+                      >Mata Kuliah</label
+                    >
+                    <select
+                      id="filterCourse"
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    >
+                      <option value="">Semua Mata Kuliah</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="filterDate"
+                      class="block text-sm font-medium text-gray-700 mb-2"
+                      >Tanggal</label
+                    >
+                    <input
+                      type="date"
+                      id="filterDate"
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    />
+                  </div>
+                  <div class="flex items-end">
+                    <button
+                      onclick="filterAttendance()"
+                      class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                    >
+                      <i class="fas fa-search mr-2"></i> Filter
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Attendance Edit Table -->
+              <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                  <h3 class="text-lg font-semibold text-gray-900">
+                    Data Kehadiran
+                  </h3>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Mahasiswa
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          NIM
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Mata Kuliah
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Tanggal
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Status
+                        </th>
+                        <th
+                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                        >
+                          Aksi
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      class="bg-white divide-y divide-gray-200"
+                      id="editAttendanceTable"
+                    >
+                      <tr>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          Ahmad Rizki Pratama
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          2021001234
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          Pemrograman Web
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">
+                          23 Des 2024
+                        </td>
+                        <td class="px-6 py-4">
+                          <select
+                            class="px-3 py-1 text-xs font-semibold rounded-full border-0 bg-green-100 text-green-800"
+                            onchange="updateAttendanceStatus(this, 'student1', '2024-12-23', 'Pemrograman Web')"
+                          >
+                            <option value="hadir" selected>✓ Hadir</option>
+                            <option value="alpha">✗ Alpha</option>
+                            <option value="sakit">🏥 Sakit</option>
+                            <option value="izin">📝 Izin</option>
+                          </select>
+                        </td>
+                        <td class="px-6 py-4 text-sm space-x-2">
+                          <button
+                            onclick="saveAttendanceChange('student1')"
+                            class="text-green-600 hover:text-green-800"
+                          >
+                            <i class="fas fa-save"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <!-- Edit Courses Page (Teacher Only) -->
+            <div id="editcoursesPage" class="dashboard-page hidden">
+              <h1 class="text-2xl font-bold text-gray-900 mb-6">
+                Update Mata Kuliah
+              </h1>
+              <!-- Course List for Editing -->
+              <div
+                id="editCoursesList"
+                class="grid grid-cols-1 lg:grid-cols-2 gap-6"
+              >
+                <!-- Courses will be populated here -->
+              </div>
+            </div>
+            <!-- Consultation Page -->
+            <div id="consultationPage" class="dashboard-page hidden">
+              <!-- Student Consultation View -->
+              <div id="studentConsultationView" class="hidden">
+                <h1
+                  class="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6"
+                >
+                  Konsultasi dengan Dosen
+                </h1>
+                <!-- Consultation Info -->
+                <div
+                  class="bg-gradient-to-r from-green-500 to-green-600 p-4 sm:p-6 rounded-xl text-white mb-4 sm:mb-6"
+                >
+                  <div class="flex items-center">
+                    <i class="fab fa-whatsapp text-3xl mr-4"></i>
+                    <div>
+                      <h3 class="text-lg font-semibold mb-1">
+                        Konsultasi via WhatsApp
+                      </h3>
+                      <p class="text-green-100 text-sm">
+                        Klik nama dosen untuk langsung mengirim pesan WhatsApp
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Dosen List -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                  <div id="dosenConsultationList">
+                    <!-- Dosen cards will be populated here -->
+                  </div>
+                </div>
+                <!-- Consultation Guidelines -->
+                <div
+                  class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border mt-4 sm:mt-6"
+                >
+                  <h3
+                    class="text-base sm:text-lg font-semibold text-gray-900 mb-4"
+                  >
+                    Panduan Konsultasi
+                  </h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                    <div>
+                      <h4 class="font-medium text-gray-900 mb-2">
+                        📝 Persiapan Konsultasi
+                      </h4>
+                      <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Siapkan pertanyaan yang jelas dan spesifik</li>
+                        <li>
+                          • Sertakan materi atau tugas yang ingin
+                          dikonsultasikan
+                        </li>
+                        <li>• Gunakan bahasa yang sopan dan formal</li>
+                        <li>• Sebutkan nama dan NIM dengan jelas</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-gray-900 mb-2">
+                        ⏰ Waktu Konsultasi
+                      </h4>
+                      <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Senin - Jumat: 08:00 - 16:00</li>
+                        <li>• Hindari mengirim pesan di luar jam kerja</li>
+                        <li>• Berikan waktu untuk dosen merespons</li>
+                        <li>
+                          • Untuk konsultasi mendalam, buat janji terlebih
+                          dahulu
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Admin Consultation Management -->
+              <div id="adminConsultationView" class="hidden">
+                <h1
+                  class="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6"
+                >
+                  Kelola Data Konsultasi Dosen
+                </h1>
+                <!-- Add/Edit Dosen Form -->
+                <div
+                  class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border mb-4 sm:mb-6"
+                >
+                  <h3
+                    class="text-base sm:text-lg font-semibold text-gray-900 mb-4"
+                  >
+                    Tambah/Edit Data Dosen
+                  </h3>
+                  <form id="dosenConsultationForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          for="dosenName"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >Nama Dosen</label
+                        >
+                        <input
+                          type="text"
+                          id="dosenName"
+                          required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="Dr. Nama Dosen, M.Kom"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          for="dosenNIDN"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >NIDN</label
+                        >
+                        <input
+                          type="text"
+                          id="dosenNIDN"
+                          required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="0123456789"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          for="dosenWhatsApp"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >No. WhatsApp</label
+                        >
+                        <input
+                          type="text"
+                          id="dosenWhatsApp"
+                          required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="6281234567890"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          for="dosenExpertise"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >Bidang Keahlian</label
+                        >
+                        <input
+                          type="text"
+                          id="dosenExpertise"
+                          required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="Web Development, Database"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          for="dosenOfficeHours"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >Jam Konsultasi</label
+                        >
+                        <input
+                          type="text"
+                          id="dosenOfficeHours"
+                          required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="Senin-Jumat, 08:00-16:00"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          for="dosenRoom"
+                          class="block text-sm font-medium text-gray-700 mb-2"
+                          >Ruang Dosen</label
+                        >
+                        <input
+                          type="text"
+                          id="dosenRoom"
+                          required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="Ruang 301"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label
+                        for="dosenCourses"
+                        class="block text-sm font-medium text-gray-700 mb-2"
+                        >Mata Kuliah yang Diampu</label
+                      >
+                      <textarea
+                        id="dosenCourses"
+                        rows="2"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                        placeholder="Pemrograman Web, Basis Data"
+                      ></textarea>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                      <button
+                        type="submit"
+                        class="flex-1 sm:flex-none px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                      >
+                        <i class="fas fa-plus mr-2"></i> Tambah Dosen
+                      </button>
+                      <button
+                        type="button"
+                        onclick="clearDosenForm()"
+                        class="flex-1 sm:flex-none px-6 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors"
+                      >
+                        <i class="fas fa-times mr-2"></i> Batal
+                      </button>
+                    </div>
+                  </form>
+                </div>
+                <!-- Dosen Management List -->
+                <div
+                  class="bg-white rounded-xl shadow-sm border overflow-hidden"
+                >
+                  <div class="p-4 sm:p-6 border-b border-gray-200">
+                    <h3
+                      class="text-base sm:text-lg font-semibold text-gray-900"
+                    >
+                      Daftar Dosen
+                    </h3>
+                  </div>
+                  <div class="table-container">
+                    <table class="min-w-full divide-y divide-gray-200">
+                      <thead class="bg-gray-50">
+                        <tr>
+                          <th
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                          >
+                            Nama Dosen
+                          </th>
+                          <th
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                          >
+                            NIDN
+                          </th>
+                          <th
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                          >
+                            WhatsApp
+                          </th>
+                          <th
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                          >
+                            Bidang Keahlian
+                          </th>
+                          <th
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                          >
+                            Mata Kuliah
+                          </th>
+                          <th
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                          >
+                            Aksi
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody
+                        class="bg-white divide-y divide-gray-200"
+                        id="dosenManagementList"
+                      >
+                        <!-- Dosen list will be populated here -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Profile Page -->
+            <div id="profilePage" class="dashboard-page hidden">
+              <h1 class="text-2xl font-bold text-gray-900 mb-6">Profil Saya</h1>
+              <div class="bg-white p-6 rounded-xl shadow-sm border">
+                <div class="flex items-center mb-6">
+                  <div
+                    id="profileAvatar"
+                    class="h-20 w-20 rounded-full flex items-center justify-center mr-6"
+                  >
+                    <span
+                      id="profileInitials"
+                      class="text-white text-2xl font-semibold"
+                    ></span>
+                  </div>
+                  <div>
+                    <h2
+                      id="profileName"
+                      class="text-xl font-semibold text-gray-900"
+                    ></h2>
+                    <p id="profileRole" class="text-gray-600"></p>
+                  </div>
+                </div>
+                <form id="profileForm" class="space-y-4">
+                  <div
+                    id="profileFields"
+                    class="grid grid-cols-1 md:grid-cols-2 gap-4"
+                  >
+                    <!-- Profile fields will be populated based on user role -->
+                  </div>
+                  <div class="flex space-x-4 pt-4">
+                    <button
+                      type="submit"
+                      class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                    >
+                      <i class="fas fa-save mr-2"></i> Simpan Perubahan
+                    </button>
+                    <button
+                      type="button"
+                      onclick="logout()"
+                      class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                    >
+                      <i class="fas fa-sign-out-alt mr-2"></i> Keluar
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Add Course Modal -->
+    <div
+      id="addCourseModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden z-50"
+    >
+      <div class="flex items-center justify-center min-h-screen p-4">
+        <div
+          class="bg-white rounded-xl shadow-xl max-w-md w-full modal-content"
+        >
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="text-lg font-semibold text-gray-900">
+                Tambah Mata Kuliah Baru
+              </h3>
+              <button
+                onclick="closeAddCourseModal()"
+                class="text-gray-400 hover:text-gray-600"
+              >
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <form id="addCourseForm" class="space-y-4">
+              <div>
+                <label
+                  for="newCourseName"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Nama Mata Kuliah</label
+                >
+                <input
+                  type="text"
+                  id="newCourseName"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Contoh: Pemrograman Mobile"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label
+                    for="newCourseSKS"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >SKS</label
+                  >
+                  <input
+                    type="number"
+                    id="newCourseSKS"
+                    min="1"
+                    max="6"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="newCourseSemester"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >Semester</label
+                  >
+                  <input
+                    type="number"
+                    id="newCourseSemester"
+                    min="1"
+                    max="8"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  />
+                </div>
+              </div>
+              <div>
+                <label
+                  for="newCourseSchedule"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Jadwal</label
+                >
+                <input
+                  type="text"
+                  id="newCourseSchedule"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Contoh: Senin, 08:00-10:00"
+                />
+              </div>
+              <div>
+                <label
+                  for="newCourseRoom"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Ruang</label
+                >
+                <input
+                  type="text"
+                  id="newCourseRoom"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Contoh: Lab Komputer 2"
+                />
+              </div>
+              <div>
+                <label
+                  for="newCourseTeacher"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Dosen Pengampu</label
+                >
+                <input
+                  type="text"
+                  id="newCourseTeacher"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Contoh: Dr. Ahmad Budi, M.Kom"
+                />
+              </div>
+              <div>
+                <label
+                  for="newCourseDescription"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Deskripsi</label
+                >
+                <textarea
+                  id="newCourseDescription"
+                  rows="3"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Deskripsi mata kuliah..."
+                ></textarea>
+              </div>
+              <div class="flex space-x-3 pt-4">
+                <button
+                  type="submit"
+                  class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                >
+                  <i class="fas fa-plus mr-2"></i> Tambah Mata Kuliah
+                </button>
+                <button
+                  type="button"
+                  onclick="closeAddCourseModal()"
+                  class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Add User Modal -->
+    <div
+      id="addUserModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden z-50"
+    >
+      <div class="flex items-center justify-center min-h-screen p-4">
+        <div
+          class="bg-white rounded-xl shadow-xl max-w-2xl w-full modal-content"
+        >
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="text-lg font-semibold text-gray-900">
+                Tambah Pengguna Baru
+              </h3>
+              <button
+                onclick="closeAddUserModal()"
+                class="text-gray-400 hover:text-gray-600"
+              >
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <form id="addUserForm" class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    for="newUserName"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >Nama Lengkap</label
+                  >
+                  <input
+                    type="text"
+                    id="newUserName"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="Nama lengkap pengguna"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="newUserRole"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >Role</label
+                  >
+                  <select
+                    id="newUserRole"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  >
+                    <option value="">Pilih Role</option>
+                    <option value="student">Mahasiswa</option>
+                    <option value="teacher">Dosen</option>
+                    <option value="admin">Ketua Kelas</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    for="newUserUsername"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >Username</label
+                  >
+                  <input
+                    type="text"
+                    id="newUserUsername"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="Username untuk login"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="newUserPassword"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >Password</label
+                  >
+                  <input
+                    type="password"
+                    id="newUserPassword"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="Password untuk login"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="newUserNimNidn"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >NIM/NIDN</label
+                  >
+                  <input
+                    type="text"
+                    id="newUserNimNidn"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="NIM atau NIDN"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="newUserEmail"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    id="newUserEmail"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="email@example.com"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="newUserPhone"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >No. Telepon</label
+                  >
+                  <input
+                    type="text"
+                    id="newUserPhone"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="081234567890"
+                  />
+                </div>
+                <div id="newUserClassField" class="hidden">
+                  <label
+                    for="newUserClass"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >Kelas</label
+                  >
+                  <input
+                    type="text"
+                    id="newUserClass"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="INFO 3"
+                  />
+                </div>
+                <div id="newUserExpertiseField" class="hidden">
+                  <label
+                    for="newUserExpertise"
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    >Bidang Keahlian</label
+                  >
+                  <input
+                    type="text"
+                    id="newUserExpertise"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="Bidang keahlian dosen"
+                  />
+                </div>
+              </div>
+              <div class="flex space-x-3 pt-4">
+                <button
+                  type="submit"
+                  class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                >
+                  <i class="fas fa-user-plus mr-2"></i> Tambah Pengguna
+                </button>
+                <button
+                  type="button"
+                  onclick="closeAddUserModal()"
+                  class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Change Password Modal -->
+    <div
+      id="changePasswordModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden z-50"
+    >
+      <div class="flex items-center justify-center min-h-screen p-4">
+        <div
+          class="bg-white rounded-xl shadow-xl max-w-md w-full modal-content"
+        >
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="text-lg font-semibold text-gray-900">Ubah Password</h3>
+              <button
+                onclick="closeChangePasswordModal()"
+                class="text-gray-400 hover:text-gray-600"
+              >
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <form id="changePasswordForm" class="space-y-4">
+              <input type="hidden" id="changePasswordUsername" />
+              <div>
+                <label
+                  for="newPassword"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Password Baru</label
+                >
+                <input
+                  type="password"
+                  id="newPassword"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Masukkan password baru"
+                />
+              </div>
+              <div>
+                <label
+                  for="confirmPassword"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Konfirmasi Password</label
+                >
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Konfirmasi password baru"
+                />
+              </div>
+              <div class="flex space-x-3 pt-4">
+                <button
+                  type="submit"
+                  class="flex-1 px-4 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors"
+                >
+                  <i class="fas fa-key mr-2"></i> Ubah Password
+                </button>
+                <button
+                  type="button"
+                  onclick="closeChangePasswordModal()"
+                  class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Database simulation
+      let users = [
+        {
+          username: "student123",
+          password: "password123",
+          name: "Ahmad Rizki Pratama",
+          role: "student",
+          nim: "2021001234",
+          email: "ahmad.rizki@student.ac.id",
+          phone: "081234567890",
+          class: "INFO 3",
+          avatar: "bg-blue-500",
+        },
+        {
+          username: "teacher123",
+          password: "password123",
+          name: "Dr. Rina Sari, M.Kom",
+          role: "teacher",
+          nidn: "0123456789",
+          email: "rina.sari@university.ac.id",
+          phone: "081234567891",
+          expertise: "Database Systems, Web Development",
+          avatar: "bg-green-500",
+        },
+        {
+          username: "admin123",
+          password: "password123",
+          name: "Muhammad Fajar Sidiq",
+          role: "admin",
+          nim: "2021001200",
+          email: "fajar.sidiq@student.ac.id",
+          phone: "081234567892",
+          class: "INFO 3",
+          avatar: "bg-purple-500",
+        },
+      ];
+
+      let currentUser = null;
+      let courses = [
+        {
+          id: 1,
+          name: "Pemrograman Web",
+          sks: 3,
+          semester: 3,
+          schedule: "Senin, 08:00-10:00",
+          room: "Lab Komputer 1",
+          teacher: "Dr. Rina Sari, M.Kom",
+          description:
+            "Mata kuliah yang mempelajari pengembangan aplikasi web modern",
+        },
+        {
+          id: 2,
+          name: "Basis Data",
+          sks: 3,
+          semester: 3,
+          schedule: "Selasa, 10:30-12:30",
+          room: "Lab Komputer 2",
+          teacher: "Dr. Ahmad Wijaya, M.T",
+          description: "Mempelajari konsep database relational dan SQL",
+        },
+        {
+          id: 3,
+          name: "Algoritma",
+          sks: 4,
+          semester: 3,
+          schedule: "Rabu, 13:30-15:30",
+          room: "Ruang 301",
+          teacher: "Prof. Budi Santoso, Ph.D",
+          description: "Analisis dan perancangan algoritma efisien",
+        },
+        {
+          id: 4,
+          name: "Jaringan Komputer",
+          sks: 3,
+          semester: 3,
+          schedule: "Kamis, 08:00-10:00",
+          room: "Lab Jaringan",
+          teacher: "Dr. Siti Aminah, M.Kom",
+          description: "Fundamental jaringan komputer dan protokol",
+        },
+        {
+          id: 5,
+          name: "Sistem Operasi",
+          sks: 3,
+          semester: 3,
+          schedule: "Jumat, 10:30-12:30",
+          room: "Lab Komputer 3",
+          teacher: "Dr. Hendra Kusuma, M.T",
+          description: "Konsep sistem operasi dan manajemen resource",
+        },
+      ];
+
+      let dosenList = [
+        {
+          id: 1,
+          name: "Dr. Rina Sari, M.Kom",
+          nidn: "0123456789",
+          whatsapp: "6281234567891",
+          expertise: "Web Development, Database",
+          officeHours: "Senin-Jumat, 08:00-16:00",
+          room: "Ruang 301",
+          courses: "Pemrograman Web, Basis Data",
+        },
+        {
+          id: 2,
+          name: "Dr. Ahmad Wijaya, M.T",
+          nidn: "0123456790",
+          whatsapp: "6281234567892",
+          expertise: "Database Systems, Data Mining",
+          officeHours: "Senin-Jumat, 09:00-17:00",
+          room: "Ruang 302",
+          courses: "Basis Data, Data Mining",
+        },
+        {
+          id: 3,
+          name: "Prof. Budi Santoso, Ph.D",
+          nidn: "0123456791",
+          whatsapp: "6281234567893",
+          expertise: "Algorithms, Artificial Intelligence",
+          officeHours: "Senin-Kamis, 10:00-15:00",
+          room: "Ruang 303",
+          courses: "Algoritma, Kecerdasan Buatan",
+        },
+      ];
+
+      // Login functionality
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const username = document.getElementById("username").value;
+          const password = document.getElementById("password").value;
+          const loginBtn = document.getElementById("loginBtn");
+          const loginText = document.getElementById("loginText");
+          const loginSpinner = document.getElementById("loginSpinner");
+          const loginError = document.getElementById("loginError");
+
+          // Show loading state
+          loginBtn.disabled = true;
+          loginText.textContent = "Memproses...";
+          loginSpinner.classList.remove("hidden");
+          loginError.classList.add("hidden");
+
+          // Simulate login delay
+          setTimeout(() => {
+            const user = users.find(
+              (u) => u.username === username && u.password === password
+            );
+
+            if (user) {
+              currentUser = user;
+              document.getElementById("loginPage").classList.add("hidden");
+              document
+                .getElementById("mainDashboard")
+                .classList.remove("hidden");
+              initializeDashboard();
+            } else {
+              loginError.textContent = "Username atau password salah!";
+              loginError.classList.remove("hidden");
+              loginBtn.disabled = false;
+              loginText.textContent = "Masuk";
+              loginSpinner.classList.add("hidden");
+            }
+          }, 1000);
+        });
+
+      function logout() {
+        currentUser = null;
+        document.getElementById("mainDashboard").classList.add("hidden");
+        document.getElementById("loginPage").classList.remove("hidden");
+        document.getElementById("loginForm").reset();
+        hideAllPages();
+      }
+
+      function initializeDashboard() {
+        document.getElementById("userName").textContent =
+          currentUser.name.split(" ")[0];
+
+        // Set dashboard title
+        const roleNames = {
+          student: "Dashboard Mahasiswa",
+          teacher: "Dashboard Dosen",
+          admin: "Dashboard Ketua Kelas",
+        };
+        document.getElementById("dashboardTitle").textContent =
+          roleNames[currentUser.role];
+
+        // Initialize navigation
+        initializeNavigation();
+
+        // Show home page
+        showPage("home");
+
+        // Initialize home page content
+        initializeHomePage();
+
+        // Initialize profile
+        initializeProfile();
+
+        // Populate courses
+        populateCourses();
+
+        // Populate QR course dropdown for teachers
+        if (currentUser.role === "teacher") {
+          populateQRCourseDropdown();
+        }
+
+        // Populate edit courses for teachers
+        if (currentUser.role === "teacher") {
+          populateEditCourses();
+        }
+
+        // Populate filter course dropdown for teachers
+        if (currentUser.role === "teacher") {
+          populateFilterCourseDropdown();
+        }
+
+        // Initialize consultation view
+        initializeConsultationView();
+
+        // Initialize information view
+        initializeInformationView();
+
+        // Initialize user management for admin
+        if (currentUser.role === "admin") {
+          populateApprovedUsers();
+        }
+      }
+
+      function initializeNavigation() {
+        const navigationMenus = {
+          student: [
+            { icon: "fa-home", text: "Beranda", page: "home" },
+            {
+              icon: "fa-clipboard-check",
+              text: "Kehadiran",
+              page: "attendance",
+            },
+            { icon: "fa-book", text: "Mata Kuliah", page: "courses" },
+            { icon: "fa-tasks", text: "Tugas", page: "assignments" },
+            { icon: "fa-info-circle", text: "Informasi", page: "information" },
+            { icon: "fa-comments", text: "Konsultasi", page: "consultation" },
+            { icon: "fa-user", text: "Profil", page: "profile" },
+          ],
+          teacher: [
+            { icon: "fa-home", text: "Beranda", page: "home" },
+            { icon: "fa-book", text: "Mata Kuliah", page: "courses" },
+            { icon: "fa-qrcode", text: "QR Code", page: "qrcode" },
+            {
+              icon: "fa-clipboard-check",
+              text: "Edit Kehadiran",
+              page: "editattendance",
+            },
+            {
+              icon: "fa-edit",
+              text: "Update Mata Kuliah",
+              page: "editcourses",
+            },
+            { icon: "fa-tasks", text: "Tugas", page: "assignments" },
+            { icon: "fa-info-circle", text: "Informasi", page: "information" },
+            { icon: "fa-user", text: "Profil", page: "profile" },
+          ],
+          admin: [
+            { icon: "fa-home", text: "Beranda", page: "home" },
+            {
+              icon: "fa-users",
+              text: "Kelola Pengguna",
+              page: "usermanagement",
+            },
+            {
+              icon: "fa-clipboard-check",
+              text: "Kehadiran",
+              page: "attendance",
+            },
+            { icon: "fa-book", text: "Mata Kuliah", page: "courses" },
+            { icon: "fa-tasks", text: "Tugas", page: "assignments" },
+            { icon: "fa-info-circle", text: "Informasi", page: "information" },
+            { icon: "fa-comments", text: "Konsultasi", page: "consultation" },
+            { icon: "fa-user", text: "Profil", page: "profile" },
+          ],
+        };
+
+        const menu = navigationMenus[currentUser.role];
+        const desktopNav = document.getElementById("navigationMenu");
+        const mobileNav = document.getElementById("mobileNavigationMenu");
+
+        desktopNav.innerHTML = "";
+        mobileNav.innerHTML = "";
+
+        menu.forEach((item) => {
+          const desktopButton = createNavButton(item);
+          const mobileButton = createNavButton(item);
+          desktopNav.appendChild(desktopButton);
+          mobileNav.appendChild(mobileButton);
+        });
+      }
+
+      function createNavButton(item) {
+        const button = document.createElement("button");
+        button.className =
+          "flex items-center w-full px-4 py-3 text-left text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition-colors touch-target";
+        button.innerHTML = `<i class="fas ${item.icon} mr-3"></i><span>${item.text}</span>`;
+        button.onclick = () => {
+          showPage(item.page);
+          closeMobileMenu();
+        };
+        return button;
+      }
+
+      function showPage(pageName) {
+        hideAllPages();
+        const page = document.getElementById(pageName + "Page");
+        if (page) {
+          page.classList.remove("hidden");
+          page.classList.add("fade-in");
+        }
+
+        // Special handling for specific pages
+        if (pageName === "information") {
+          initializeInformationView();
+        }
+
+        if (pageName === "consultation") {
+          initializeConsultationView();
+        }
+      }
+
+      function hideAllPages() {
+        document.querySelectorAll(".dashboard-page").forEach((page) => {
+          page.classList.add("hidden");
+        });
+      }
+
+      function initializeHomePage() {
+        const homeTitle = document.getElementById("homeTitle");
+        const statsCards = document.getElementById("statsCards");
+        const recentActivities = document.getElementById("recentActivities");
+        const quickActions = document.getElementById("quickActions");
+
+        // Set title based on role
+        const titles = {
+          student: "Selamat Datang, " + currentUser.name.split(" ")[0] + "!",
+          teacher: "Dashboard Dosen - " + currentUser.name,
+          admin: "Dashboard Ketua Kelas - " + currentUser.name,
+        };
+        homeTitle.textContent = titles[currentUser.role];
+
+        // Populate stats cards based on role
+        if (currentUser.role === "student") {
+          statsCards.innerHTML = `
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check text-green-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Kehadiran</p>
+                                <p class="text-2xl font-bold text-green-600">85%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-book text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Mata Kuliah</p>
+                                <p class="text-2xl font-bold text-blue-600">5</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-tasks text-yellow-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Tugas Aktif</p>
+                                <p class="text-2xl font-bold text-yellow-600">3</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-chart-line text-purple-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Rata-rata Nilai</p>
+                                <p class="text-2xl font-bold text-purple-600">82</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+          recentActivities.innerHTML = `
+                    <div class="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg">
+                        <div class="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-check text-green-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">Kehadiran tercatat</p>
+                            <p class="text-xs text-gray-600">Pemrograman Web - 2 jam yang lalu</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg">
+                        <div class="h-10 w-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-file-alt text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">Tugas baru tersedia</p>
+                            <p class="text-xs text-gray-600">Basis Data - 1 hari yang lalu</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg">
+                        <div class="h-10 w-10 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-exclamation text-yellow-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">Deadline mendekat</p>
+                            <p class="text-xs text-gray-600">Project Web - 2 hari lagi</p>
+                        </div>
+                    </div>
+                `;
+
+          quickActions.innerHTML = `
+                    <button onclick="showPage('attendance')" class="flex flex-col items-center justify-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors border border-green-200 touch-target">
+                        <i class="fas fa-qrcode text-green-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-green-900">Scan Kehadiran</span>
+                    </button>
+                    <button onclick="showPage('assignments')" class="flex flex-col items-center justify-center p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors border border-blue-200 touch-target">
+                        <i class="fas fa-tasks text-blue-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-blue-900">Lihat Tugas</span>
+                    </button>
+                    <button onclick="showPage('courses')" class="flex flex-col items-center justify-center p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors border border-purple-200 touch-target">
+                        <i class="fas fa-book text-purple-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-purple-900">Mata Kuliah</span>
+                    </button>
+                    <button onclick="showPage('information')" class="flex flex-col items-center justify-center p-4 bg-yellow-50 hover:bg-yellow-100 rounded-lg transition-colors border border-yellow-200 touch-target">
+                        <i class="fas fa-info-circle text-yellow-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-yellow-900">Informasi</span>
+                    </button>
+                `;
+        } else if (currentUser.role === "teacher") {
+          statsCards.innerHTML = `
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-book text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Mata Kuliah</p>
+                                <p class="text-2xl font-bold text-blue-600">3</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-green-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Total Mahasiswa</p>
+                                <p class="text-2xl font-bold text-green-600">95</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-tasks text-yellow-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Tugas Aktif</p>
+                                <p class="text-2xl font-bold text-yellow-600">5</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clipboard-check text-purple-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Perlu Dinilai</p>
+                                <p class="text-2xl font-bold text-purple-600">12</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+          recentActivities.innerHTML = `
+                    <div class="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg">
+                        <div class="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-check text-green-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">QR Code kehadiran dibuat</p>
+                            <p class="text-xs text-gray-600">Pemrograman Web - 2 jam yang lalu</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg">
+                        <div class="h-10 w-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-file-upload text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">12 Tugas baru disubmit</p>
+                            <p class="text-xs text-gray-600">Basis Data - 3 jam yang lalu</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg">
+                        <div class="h-10 w-10 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-comments text-yellow-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">Konsultasi mahasiswa</p>
+                            <p class="text-xs text-gray-600">Ahmad Rizki - 1 hari yang lalu</p>
+                        </div>
+                    </div>
+                `;
+
+          quickActions.innerHTML = `
+                    <button onclick="showPage('qrcode')" class="flex flex-col items-center justify-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors border border-green-200">
+                        <i class="fas fa-qrcode text-green-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-green-900">Generate QR</span>
+                    </button>
+                    <button onclick="showPage('assignments')" class="flex flex-col items-center justify-center p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors border border-blue-200">
+                        <i class="fas fa-plus text-blue-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-blue-900">Buat Tugas</span>
+                    </button>
+                    <button onclick="showPage('editattendance')" class="flex flex-col items-center justify-center p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors border border-purple-200">
+                        <i class="fas fa-edit text-purple-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-purple-900">Edit Kehadiran</span>
+                    </button>
+                    <button onclick="showPage('information')" class="flex flex-col items-center justify-center p-4 bg-yellow-50 hover:bg-yellow-100 rounded-lg transition-colors border border-yellow-200">
+                        <i class="fas fa-info-circle text-yellow-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-yellow-900">Kelola Info</span>
+                    </button>
+                `;
+        } else if (currentUser.role === "admin") {
+          statsCards.innerHTML = `
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-green-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Total Mahasiswa</p>
+                                <p class="text-2xl font-bold text-green-600">33</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-user-check text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Kehadiran Hari Ini</p>
+                                <p class="text-2xl font-bold text-blue-600">28</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-user-clock text-yellow-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Pending Approval</p>
+                                <p class="text-2xl font-bold text-yellow-600">2</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-book text-purple-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Mata Kuliah</p>
+                                <p class="text-2xl font-bold text-purple-600">5</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+          recentActivities.innerHTML = `
+                    <div class="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg">
+                        <div class="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-user-plus text-green-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">Pengguna baru disetujui</p>
+                            <p class="text-xs text-gray-600">Budi Santoso - 1 jam yang lalu</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg">
+                        <div class="h-10 w-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-info-circle text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">Informasi baru dipublikasi</p>
+                            <p class="text-xs text-gray-600">Ujian Tengah Semester - 2 jam yang lalu</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg">
+                        <div class="h-10 w-10 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-bell text-yellow-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">2 Pendaftaran menunggu</p>
+                            <p class="text-xs text-gray-600">Perlu persetujuan segera</p>
+                        </div>
+                    </div>
+                `;
+
+          quickActions.innerHTML = `
+                    <button onclick="showPage('usermanagement')" class="flex flex-col items-center justify-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors border border-green-200">
+                        <i class="fas fa-users text-green-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-green-900">Kelola User</span>
+                    </button>
+                    <button onclick="showPage('information')" class="flex flex-col items-center justify-center p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors border border-blue-200">
+                        <i class="fas fa-info-circle text-blue-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-blue-900">Kelola Info</span>
+                    </button>
+                    <button onclick="showPage('courses')" class="flex flex-col items-center justify-center p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors border border-purple-200">
+                        <i class="fas fa-book text-purple-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-purple-900">Mata Kuliah</span>
+                    </button>
+                    <button onclick="showPage('consultation')" class="flex flex-col items-center justify-center p-4 bg-yellow-50 hover:bg-yellow-100 rounded-lg transition-colors border border-yellow-200">
+                        <i class="fas fa-comments text-yellow-600 text-2xl mb-2"></i>
+                        <span class="text-sm font-medium text-yellow-900">Konsultasi</span>
+                    </button>
+                `;
+        }
+      }
+
+      function populateCourses() {
+        const coursesList = document.getElementById("coursesList");
+        const adminCourseActions =
+          document.getElementById("adminCourseActions");
+
+        if (currentUser.role === "admin") {
+          adminCourseActions.classList.remove("hidden");
+        }
+
+        coursesList.innerHTML = courses
+          .map(
+            (course) => `
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">${course.name}</h3>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-800">${course.sks} SKS</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">${course.description}</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar w-5 text-gray-400"></i>
+                                <span>${course.schedule}</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-door-open w-5 text-gray-400"></i>
+                                <span>${course.room}</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-chalkboard-teacher w-5 text-gray-400"></i>
+                                <span>${course.teacher}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function initializeProfile() {
+        const profileName = document.getElementById("profileName");
+        const profileRole = document.getElementById("profileRole");
+        const profileInitials = document.getElementById("profileInitials");
+        const profileAvatar = document.getElementById("profileAvatar");
+        const profileFields = document.getElementById("profileFields");
+
+        profileName.textContent = currentUser.name;
+
+        const roleNames = {
+          student: "Mahasiswa",
+          teacher: "Dosen",
+          admin: "Ketua Kelas",
+        };
+        profileRole.textContent = roleNames[currentUser.role];
+
+        const initials = currentUser.name
+          .split(" ")
+          .map((n) => n[0])
+          .join("")
+          .substring(0, 2);
+        profileInitials.textContent = initials;
+        profileAvatar.className = `h-20 w-20 ${currentUser.avatar} rounded-full flex items-center justify-center mr-6`;
+
+        // Populate profile fields based on role
+        if (currentUser.role === "student" || currentUser.role === "admin") {
+          profileFields.innerHTML = `
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                        <input type="text" value="${currentUser.name}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">NIM</label>
+                        <input type="text" value="${currentUser.nim}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" value="${currentUser.email}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">No. Telepon</label>
+                        <input type="text" value="${currentUser.phone}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kelas</label>
+                        <input type="text" value="${currentUser.class}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                `;
+        } else if (currentUser.role === "teacher") {
+          profileFields.innerHTML = `
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                        <input type="text" value="${currentUser.name}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">NIDN</label>
+                        <input type="text" value="${currentUser.nidn}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" value="${currentUser.email}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">No. Telepon</label>
+                        <input type="text" value="${currentUser.phone}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Bidang Keahlian</label>
+                        <input type="text" value="${currentUser.expertise}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                `;
+        }
+      }
+
+      // Course Management
+      function showAddCourseModal() {
+        document.getElementById("addCourseModal").classList.remove("hidden");
+      }
+
+      function closeAddCourseModal() {
+        document.getElementById("addCourseModal").classList.add("hidden");
+        document.getElementById("addCourseForm").reset();
+      }
+
+      document
+        .getElementById("addCourseForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const newCourse = {
+            id: courses.length + 1,
+            name: document.getElementById("newCourseName").value,
+            sks: parseInt(document.getElementById("newCourseSKS").value),
+            semester: parseInt(
+              document.getElementById("newCourseSemester").value
+            ),
+            schedule: document.getElementById("newCourseSchedule").value,
+            room: document.getElementById("newCourseRoom").value,
+            teacher: document.getElementById("newCourseTeacher").value,
+            description: document.getElementById("newCourseDescription").value,
+          };
+
+          courses.push(newCourse);
+          populateCourses();
+          closeAddCourseModal();
+
+          showNotification("Mata kuliah berhasil ditambahkan!", "success");
+        });
+
+      // User Management Functions
+      function showAddUserModal() {
+        document.getElementById("addUserModal").classList.remove("hidden");
+      }
+
+      function closeAddUserModal() {
+        document.getElementById("addUserModal").classList.add("hidden");
+        document.getElementById("addUserForm").reset();
+        document.getElementById("newUserClassField").classList.add("hidden");
+        document
+          .getElementById("newUserExpertiseField")
+          .classList.add("hidden");
+      }
+
+      // Dynamic field visibility based on role selection
+      document
+        .getElementById("newUserRole")
+        .addEventListener("change", function (e) {
+          const role = e.target.value;
+          const classField = document.getElementById("newUserClassField");
+          const expertiseField = document.getElementById(
+            "newUserExpertiseField"
+          );
+
+          if (role === "student" || role === "admin") {
+            classField.classList.remove("hidden");
+            expertiseField.classList.add("hidden");
+            document.getElementById("newUserClass").required = true;
+            document.getElementById("newUserExpertise").required = false;
+          } else if (role === "teacher") {
+            classField.classList.add("hidden");
+            expertiseField.classList.remove("hidden");
+            document.getElementById("newUserClass").required = false;
+            document.getElementById("newUserExpertise").required = true;
+          } else {
+            classField.classList.add("hidden");
+            expertiseField.classList.add("hidden");
+            document.getElementById("newUserClass").required = false;
+            document.getElementById("newUserExpertise").required = false;
+          }
+        });
+
+      // Add User Form Submission
+      document
+        .getElementById("addUserForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const role = document.getElementById("newUserRole").value;
+          const username = document.getElementById("newUserUsername").value;
+          const password = document.getElementById("newUserPassword").value;
+
+          // Check if username already exists
+          if (users.find((u) => u.username === username)) {
+            showNotification("Username sudah digunakan!", "error");
+            return;
+          }
+
+          const newUser = {
+            username: username,
+            password: password,
+            name: document.getElementById("newUserName").value,
+            role: role,
+            email: document.getElementById("newUserEmail").value,
+            phone: document.getElementById("newUserPhone").value,
+            avatar:
+              role === "student"
+                ? "bg-blue-500"
+                : role === "teacher"
+                ? "bg-green-500"
+                : "bg-purple-500",
+          };
+
+          // Add role-specific fields
+          if (role === "student" || role === "admin") {
+            newUser.nim = document.getElementById("newUserNimNidn").value;
+            newUser.class = document.getElementById("newUserClass").value;
+          } else if (role === "teacher") {
+            newUser.nidn = document.getElementById("newUserNimNidn").value;
+            newUser.expertise =
+              document.getElementById("newUserExpertise").value;
+          }
+
+          // Add user to database
+          users.push(newUser);
+
+          // Refresh user list
+          populateApprovedUsers();
+
+          closeAddUserModal();
+          showNotification(
+            "Pengguna berhasil ditambahkan! Username: " + username,
+            "success"
+          );
+        });
+
+      function populateApprovedUsers() {
+        const approvedUsersList = document.getElementById("approvedUsersList");
+
+        const approvedUsers = users.filter(
+          (u) => u.username !== "pending1" && u.username !== "pending2"
+        );
+
+        approvedUsersList.innerHTML = approvedUsers
+          .map((user) => {
+            const roleNames = {
+              student: "Mahasiswa",
+              teacher: "Dosen",
+              admin: "Ketua Kelas",
+            };
+
+            const roleColors = {
+              student: "bg-blue-100 text-blue-800",
+              teacher: "bg-green-100 text-green-800",
+              admin: "bg-purple-100 text-purple-800",
+            };
+
+            return `
+                    <tr>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">${
+                          user.name
+                        }</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">${
+                          user.username
+                        }</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">${
+                          user.nim || user.nidn
+                        }</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-1 text-xs font-semibold rounded-full ${
+                              roleColors[user.role]
+                            }">${roleNames[user.role]}</span>
+                        </td>
+                        <td class="px-6 py-4 text-sm">
+                            <button onclick="showPasswordModal('${
+                              user.username
+                            }')" class="text-yellow-600 hover:text-yellow-800">
+                                <i class="fas fa-eye mr-1"></i>
+                                Lihat/Ubah
+                            </button>
+                        </td>
+                        <td class="px-6 py-4 text-sm space-x-2">
+                            <button onclick="editUser('${
+                              user.username
+                            }')" class="text-blue-600 hover:text-blue-800">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteUser('${
+                              user.username
+                            }')" class="text-red-600 hover:text-red-800">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+          })
+          .join("");
+      }
+
+      function showPasswordModal(username) {
+        const user = users.find((u) => u.username === username);
+        if (!user) return;
+
+        document.getElementById("changePasswordUsername").value = username;
+        document
+          .getElementById("changePasswordModal")
+          .classList.remove("hidden");
+      }
+
+      function closeChangePasswordModal() {
+        document.getElementById("changePasswordModal").classList.add("hidden");
+        document.getElementById("changePasswordForm").reset();
+      }
+
+      document
+        .getElementById("changePasswordForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const username = document.getElementById(
+            "changePasswordUsername"
+          ).value;
+          const newPassword = document.getElementById("newPassword").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+          if (newPassword !== confirmPassword) {
+            showNotification("Password tidak cocok!", "error");
+            return;
+          }
+
+          const user = users.find((u) => u.username === username);
+          if (user) {
+            user.password = newPassword;
+            showNotification("Password berhasil diubah!", "success");
+            closeChangePasswordModal();
+          }
+        });
+
+      function approveUser(userId) {
+        showNotification("Pengguna berhasil disetujui!", "success");
+      }
+
+      function rejectUser(userId) {
+        showNotification("Pengguna ditolak!", "error");
+      }
+
+      function editUser(username) {
+        showNotification("Fitur edit user dalam pengembangan", "info");
+      }
+
+      function deleteUser(username) {
+        if (username === currentUser.username) {
+          showNotification("Tidak dapat menghapus akun sendiri!", "error");
+          return;
+        }
+
+        const index = users.findIndex((u) => u.username === username);
+        if (index > -1) {
+          users.splice(index, 1);
+          populateApprovedUsers();
+          showNotification("Pengguna berhasil dihapus!", "success");
+        }
+      }
+
+      // Attendance Functions
+      function startQRScan() {
+        const scanResult = document.getElementById("scanResult");
+        const scanError = document.getElementById("scanError");
+
+        scanResult.classList.add("hidden");
+        scanError.classList.add("hidden");
+
+        // Simulate QR scan
+        setTimeout(() => {
+          const success = Math.random() > 0.3;
+          if (success) {
+            scanResult.classList.remove("hidden");
+            document.getElementById("scanResultText").textContent =
+              "Kehadiran Anda untuk mata kuliah Pemrograman Web berhasil tercatat!";
+          } else {
+            scanError.classList.remove("hidden");
+          }
+        }, 1500);
+      }
+
+      document
+        .getElementById("manualAttendanceForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const type = document.getElementById("attendanceType").value;
+          const course = document.getElementById("attendanceCourse").value;
+          const date = document.getElementById("attendanceDate").value;
+          const reason = document.getElementById("attendanceReason").value;
+
+          const result = document.getElementById("manualAttendanceResult");
+          result.classList.remove("hidden");
+          document.getElementById("manualResultText").textContent = `${
+            type.charAt(0).toUpperCase() + type.slice(1)
+          } untuk ${course} pada ${date} berhasil dicatat`;
+
+          this.reset();
+        });
+
+      // QR Code Generation
+      document
+        .getElementById("qrGeneratorForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const course = document.getElementById("qrCourse").value;
+          const date = document.getElementById("qrDate").value;
+          const time = document.getElementById("qrTime").value;
+          const duration = document.getElementById("qrDuration").value;
+
+          document
+            .getElementById("generatedQRSection")
+            .classList.remove("hidden");
+          document.getElementById("qrDetails").innerHTML = `
+                <p><strong>Mata Kuliah:</strong> ${course}</p>
+                <p><strong>Tanggal:</strong> ${date}</p>
+                <p><strong>Waktu:</strong> ${time}</p>
+                <p><strong>Durasi Aktif:</strong> ${duration} menit</p>
+                <p><strong>Status:</strong> <span class="text-green-600 font-semibold">Aktif</span></p>
+            `;
+
+          showNotification("QR Code berhasil dibuat!", "success");
+        });
+
+      function populateQRCourseDropdown() {
+        const qrCourseSelect = document.getElementById("qrCourse");
+        qrCourseSelect.innerHTML =
+          '<option value="">Pilih Mata Kuliah</option>' +
+          courses
+            .map(
+              (course) =>
+                `<option value="${course.name}">${course.name}</option>`
+            )
+            .join("");
+      }
+
+      function populateFilterCourseDropdown() {
+        const filterCourseSelect = document.getElementById("filterCourse");
+        filterCourseSelect.innerHTML =
+          '<option value="">Semua Mata Kuliah</option>' +
+          courses
+            .map(
+              (course) =>
+                `<option value="${course.name}">${course.name}</option>`
+            )
+            .join("");
+      }
+
+      function downloadQRCode() {
+        showNotification("QR Code berhasil didownload!", "success");
+      }
+
+      function printQRCode() {
+        window.print();
+      }
+
+      function deactivateQR(qrId) {
+        showNotification("QR Code dinonaktifkan!", "info");
+      }
+
+      function viewQRStats(qrId) {
+        showNotification("Menampilkan statistik QR Code...", "info");
+      }
+
+      // Edit Courses for Teachers
+      function populateEditCourses() {
+        const editCoursesList = document.getElementById("editCoursesList");
+
+        editCoursesList.innerHTML = courses
+          .map(
+            (course) => `
+                <div class="bg-white rounded-xl shadow-sm border p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">${course.name}</h3>
+                    <form class="space-y-4" onsubmit="updateCourse(event, ${course.id})">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jadwal</label>
+                            <input type="text" value="${course.schedule}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ruang</label>
+                            <input type="text" value="${course.room}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Deskripsi</label>
+                            <textarea rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">${course.description}</textarea>
+                        </div>
+                        <button type="submit" class="w-full px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
+                            <i class="fas fa-save mr-2"></i>
+                            Update Mata Kuliah
+                        </button>
+                    </form>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function updateCourse(event, courseId) {
+        event.preventDefault();
+        showNotification("Mata kuliah berhasil diupdate!", "success");
+      }
+
+      // Assignment Functions
+      function viewAssignmentDetail(assignmentId) {
+        showNotification("Menampilkan detail tugas...", "info");
+      }
+
+      function submitAssignment(assignmentId) {
+        showNotification("File tugas berhasil diupload!", "success");
+      }
+
+      function showCreateAssignmentModal() {
+        showNotification("Membuka form pembuatan tugas...", "info");
+      }
+
+      // Consultation Functions
+      function initializeConsultationView() {
+        if (currentUser.role === "student") {
+          document
+            .getElementById("studentConsultationView")
+            .classList.remove("hidden");
+          document
+            .getElementById("adminConsultationView")
+            .classList.add("hidden");
+          populateDosenConsultationList();
+        } else if (currentUser.role === "admin") {
+          document
+            .getElementById("studentConsultationView")
+            .classList.add("hidden");
+          document
+            .getElementById("adminConsultationView")
+            .classList.remove("hidden");
+          populateDosenManagementList();
+        }
+      }
+
+      function populateDosenConsultationList() {
+        const dosenConsultationList = document.getElementById(
+          "dosenConsultationList"
+        );
+
+        dosenConsultationList.innerHTML = dosenList
+          .map(
+            (dosen) => `
+                <div class="bg-white rounded-xl shadow-sm border p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="h-16 w-16 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white text-xl font-semibold">${dosen.name
+                                  .split(" ")[0]
+                                  .substring(0, 2)}</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">${
+                                  dosen.name
+                                }</h4>
+                                <p class="text-sm text-gray-600">${
+                                  dosen.expertise
+                                }</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2 text-sm text-gray-600 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock w-5 text-gray-400"></i>
+                            <span>${dosen.officeHours}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-door-open w-5 text-gray-400"></i>
+                            <span>${dosen.room}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-book w-5 text-gray-400"></i>
+                            <span>${dosen.courses}</span>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/${
+                      dosen.whatsapp
+                    }?text=Assalamualaikum%20${encodeURIComponent(
+              dosen.name
+            )},%20saya%20${encodeURIComponent(currentUser.name)}%20(${
+              currentUser.nim
+            })%20dari%20kelas%20${encodeURIComponent(
+              currentUser.class
+            )}.%20Saya%20ingin%20berkonsultasi%20mengenai..." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="block w-full px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-center">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Konsultasi via WhatsApp
+                    </a>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function populateDosenManagementList() {
+        const dosenManagementList = document.getElementById(
+          "dosenManagementList"
+        );
+
+        dosenManagementList.innerHTML = dosenList
+          .map(
+            (dosen) => `
+                <tr>
+                    <td class="px-6 py-4 text-sm font-medium text-gray-900">${dosen.name}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${dosen.nidn}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${dosen.whatsapp}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${dosen.expertise}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${dosen.courses}</td>
+                    <td class="px-6 py-4 text-sm space-x-2">
+                        <button onclick="editDosen(${dosen.id})" class="text-blue-600 hover:text-blue-800">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteDosen(${dosen.id})" class="text-red-600 hover:text-red-800">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      document
+        .getElementById("dosenConsultationForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const newDosen = {
+            id: dosenList.length + 1,
+            name: document.getElementById("dosenName").value,
+            nidn: document.getElementById("dosenNIDN").value,
+            whatsapp: document.getElementById("dosenWhatsApp").value,
+            expertise: document.getElementById("dosenExpertise").value,
+            officeHours: document.getElementById("dosenOfficeHours").value,
+            room: document.getElementById("dosenRoom").value,
+            courses: document.getElementById("dosenCourses").value,
+          };
+
+          dosenList.push(newDosen);
+          populateDosenManagementList();
+          this.reset();
+          showNotification("Data dosen berhasil ditambahkan!", "success");
+        });
+
+      function editDosen(dosenId) {
+        showNotification("Fitur edit dosen dalam pengembangan", "info");
+      }
+
+      function deleteDosen(dosenId) {
+        const index = dosenList.findIndex((d) => d.id === dosenId);
+        if (index > -1) {
+          dosenList.splice(index, 1);
+          populateDosenManagementList();
+          showNotification("Data dosen berhasil dihapus!", "success");
+        }
+      }
+
+      function clearDosenForm() {
+        document.getElementById("dosenConsultationForm").reset();
+      }
+
+      // Information Functions
+      function initializeInformationView() {
+        if (currentUser.role === "student") {
+          document
+            .getElementById("studentInformationView")
+            .classList.remove("hidden");
+          document
+            .getElementById("adminInformationView")
+            .classList.add("hidden");
+        } else if (
+          currentUser.role === "teacher" ||
+          currentUser.role === "admin"
+        ) {
+          document
+            .getElementById("studentInformationView")
+            .classList.add("hidden");
+          document
+            .getElementById("adminInformationView")
+            .classList.remove("hidden");
+        }
+      }
+
+      document
+        .getElementById("informationForm")
+        ?.addEventListener("submit", function (e) {
+          e.preventDefault();
+          showNotification("Informasi berhasil ditambahkan!", "success");
+          this.reset();
+        });
+
+      function editInformation(infoId) {
+        showNotification("Fitur edit informasi dalam pengembangan", "info");
+      }
+
+      function deleteInformation(infoId) {
+        showNotification("Informasi berhasil dihapus!", "success");
+      }
+
+      // Edit Attendance Functions
+      function filterAttendance() {
+        showNotification("Filter diterapkan!", "info");
+      }
+
+      function updateAttendanceStatus(selectElement, studentId, date, course) {
+        const newStatus = selectElement.value;
+        const statusColors = {
+          hadir: "bg-green-100 text-green-800",
+          alpha: "bg-red-100 text-red-800",
+          sakit: "bg-yellow-100 text-yellow-800",
+          izin: "bg-blue-100 text-blue-800",
+        };
+        selectElement.className = `px-3 py-1 text-xs font-semibold rounded-full border-0 ${statusColors[newStatus]}`;
+      }
+
+      function saveAttendanceChange(studentId) {
+        showNotification("Perubahan kehadiran berhasil disimpan!", "success");
+      }
+
+      // Profile Form
+      document
+        .getElementById("profileForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          showNotification("Profil berhasil diperbarui!", "success");
+        });
+
+      // Mobile Menu Functions
+      function toggleMobileMenu() {
+        const overlay = document.getElementById("mobileNavOverlay");
+        const sidebar = document.getElementById("mobileNavSidebar");
+
+        overlay.classList.remove("hidden");
+        setTimeout(() => {
+          overlay.style.opacity = "1";
+          sidebar.classList.add("open");
+        }, 10);
+      }
+
+      function closeMobileMenu() {
+        const overlay = document.getElementById("mobileNavOverlay");
+        const sidebar = document.getElementById("mobileNavSidebar");
+
+        overlay.style.opacity = "0";
+        sidebar.classList.remove("open");
+
+        setTimeout(() => {
+          overlay.classList.add("hidden");
+        }, 300);
+      }
+
+      // Close mobile menu when clicking overlay
+      document
+        .getElementById("mobileNavOverlay")
+        .addEventListener("click", function (e) {
+          if (e.target === this) {
+            closeMobileMenu();
+          }
+        });
+
+      // Notification System
+      function showNotification(message, type = "info") {
+        const colors = {
+          success: "bg-green-500",
+          error: "bg-red-500",
+          info: "bg-blue-500",
+        };
+
+        const notification = document.createElement("div");
+        notification.className = `fixed top-4 right-4 ${colors[type]} text-white px-6 py-3 rounded-lg shadow-lg z-50 fade-in`;
+        notification.textContent = message;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.style.opacity = "0";
+          setTimeout(() => notification.remove(), 300);
+        }, 3000);
+      }
+
+      // Set today's date for date inputs
+      document.addEventListener("DOMContentLoaded", function () {
+        const today = new Date().toISOString().split("T")[0];
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        dateInputs.forEach((input) => {
+          if (!input.value) {
+            input.value = today;
+          }
+        });
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9a4a59bb90c0fde8',t:'MTc2NDE3MDIyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
